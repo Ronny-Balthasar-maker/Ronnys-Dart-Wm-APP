@@ -1,18 +1,1 @@
-{
-  "name": "DART WM – Dein Dashboard",
-  "short_name": "DART WM",
-  "description": "Persönliches Dart-WM-Dashboard",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#101412",
-  "theme_color": "#101412",
-  "lang": "de",
-  "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
-}
+{"name":"Ronnys Dart-WM Center","short_name":"Dart-WM","description":"Live-Scores, Spielplan, Ergebnisse und Spielerinfos zur PDC-WM","start_url":"./","scope":"./","display":"standalone","background_color":"#0d1017","theme_color":"#10131b","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
