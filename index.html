@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101412">
+  <meta name="description" content="Persönliches Dart-WM-Dashboard mit Spielplan, Spielerprofilen und Live-Quellen.">
+  <title>DART WM – Dein Dashboard</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Dart WM Startseite">
+        <span class="brand-mark">D</span><span>DART<span class="brand-muted">/WM</span></span>
+      </a>
+      <div class="top-actions">
+        <span class="season-pill">PDC · 2026/27</span>
+        <button id="installBtn" class="icon-btn" hidden title="App installieren" aria-label="App installieren">↓</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="view-today" class="view active">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">TURNIERÜBERSICHT</p>
+            <h1>Auf einen Blick.</h1>
+            <p class="muted" id="todayDate"></p>
+          </div>
+          <div class="live-indicator"><i></i> LIVE CENTER</div>
+        </div>
+
+        <div class="ticker-panel">
+          <div class="ticker-head">
+            <div><span class="live-dot"></span><strong>Live-Ticker</strong></div>
+            <span class="source-label">OFFIZIELLE QUELLE</span>
+          </div>
+          <div class="ticker-body">
+            <div>
+              <h2>Live-Spielstände</h2>
+              <p class="muted">Der offizielle PDC-Ticker ist die verlässlichste kostenlose Live-Quelle. Ein frei nutzbarer Datenfeed für eigene Live-Spielstände ist nicht bestätigt.</p>
+            </div>
+            <a class="button button-primary" href="https://livescores.pdc.tv/" target="_blank" rel="noopener">PDC Live öffnen ↗</a>
+          </div>
+          <p class="ticker-foot">Keine erfundenen Live-Daten: Live-Ergebnisse werden nur angezeigt, wenn eine Datenquelle sie tatsächlich liefert.</p>
+        </div>
+
+        <div class="section-row">
+          <div><p class="eyebrow">SPIELPLAN</p><h2 id="selectedDateLabel">Heute</h2></div>
+          <div class="date-controls">
+            <button class="small-icon" id="prevDay" aria-label="Vorheriger Tag">‹</button>
+            <button class="today-button" id="jumpToday">Heute</button>
+            <button class="small-icon" id="nextDay" aria-label="Nächster Tag">›</button>
+          </div>
+        </div>
+        <div class="day-tabs" role="group" aria-label="Tagesauswahl">
+          <button data-day="-1">Gestern</button><button data-day="0" class="selected">Heute</button><button data-day="1">Morgen</button>
+        </div>
+        <div class="filter-row">
+          <div class="filter-pills" id="statusFilters">
+            <button class="filter selected" data-filter="all">Alle</button>
+            <button class="filter" data-filter="live">Live</button>
+            <button class="filter" data-filter="upcoming">Ausstehend</button>
+            <button class="filter" data-filter="finished">Beendet</button>
+          </div>
+          <span class="muted small" id="matchCount">0 Spiele</span>
+        </div>
+        <div id="matchesList" class="matches-list"></div>
+
+        <div class="section-row previous-heading">
+          <div><p class="eyebrow">SCHNELLZUGRIFF</p><h2>Turnier & Daten</h2></div>
+        </div>
+        <div class="quick-grid">
+          <a class="quick-card" href="https://www.pdc.tv/tournaments/paddy-power-world-darts-championship" target="_blank" rel="noopener"><span>↗</span><strong>WM-Spielplan</strong><small>Offizielle PDC-Seite</small></a>
+          <a class="quick-card" href="https://www.dartsrankings.com/" target="_blank" rel="noopener"><span>↗</span><strong>Weltrangliste</strong><small>Darts Rankings</small></a>
+          <a class="quick-card" href="https://www.live-darts.com/" target="_blank" rel="noopener"><span>↗</span><strong>Live Darts</strong><small>News & Statistiken</small></a>
+          <button class="quick-card" data-go="data"><span>＋</span><strong>Eigene Daten</strong><small>Spielplan importieren</small></button>
+        </div>
+      </section>
+
+      <section id="view-players" class="view">
+        <div class="page-heading"><div><p class="eyebrow">ALLE TEILNEHMER</p><h1>Spieler.</h1><p class="muted">Profile, Erfolge und Spielerdaten.</p></div></div>
+        <div class="search-wrap"><span>⌕</span><input id="playerSearch" type="search" placeholder="Spieler suchen …"></div>
+        <div id="playersList" class="players-list"></div>
+        <div class="empty-note">Spielerprofile werden aus deinen importierten Daten aufgebaut. Ohne Datenfeed zeigen wir keine unbestätigten Ranglisten oder Dart-Setups an.</div>
+      </section>
+
+      <section id="view-rankings" class="view">
+        <div class="page-heading"><div><p class="eyebrow">WELTRANGLISTEN</p><h1>Ranglisten.</h1><p class="muted">Order of Merit und Turnierwertung.</p></div></div>
+        <div class="ranking-card">
+          <div class="ranking-title"><div><span class="eyebrow">PDC</span><h2>Order of Merit</h2></div><span class="tag">2-JAHRES-WERTUNG</span></div>
+          <p class="muted">Die PDC Order of Merit basiert auf dem in Ranglistenturnieren erspielten Preisgeld innerhalb des rollierenden Zwei-Jahres-Zeitraums.</p>
+          <a class="button button-outline" href="https://www.pdc.tv/order-of-merit" target="_blank" rel="noopener">Aktuelle Rangliste öffnen ↗</a>
+        </div>
+        <div class="ranking-card">
+          <div class="ranking-title"><div><span class="eyebrow">ERGÄNZEND</span><h2>Darts Rankings</h2></div></div>
+          <p class="muted">Unabhängige Ranglisten und Spielerhistorien als ergänzende Recherchequelle.</p>
+          <a class="button button-outline" href="https://www.dartsrankings.com/" target="_blank" rel="noopener">Darts Rankings öffnen ↗</a>
+        </div>
+        <div id="rankingData" class="data-list"></div>
+      </section>
+
+      <section id="view-bracket" class="view">
+        <div class="page-heading"><div><p class="eyebrow">TURNIERÜBERSICHT</p><h1>Turnierbaum.</h1><p class="muted">Fortschritt und Begegnungen der WM.</p></div></div>
+        <div class="bracket-info">
+          <div class="bracket-icon">⌘</div><h2>Turnierbaum aus Daten aufbauen</h2>
+          <p class="muted">Importiere einen Spielplan mit Runde, Spielern und Ergebnissen. Die App gruppiert Begegnungen nach Runde und zeigt abgeschlossene sowie offene Spiele.</p>
+          <button class="button button-primary" data-go="data">Spielplandaten importieren</button>
+        </div>
+        <div id="bracketList"></div>
+      </section>
+
+      <section id="view-data" class="view">
+        <div class="page-heading"><div><p class="eyebrow">DATEN & EINSTELLUNGEN</p><h1>Deine Daten.</h1><p class="muted">Lokal auf diesem Gerät gespeichert.</p></div></div>
+        <div class="data-card">
+          <h2>Spielplan importieren</h2>
+          <p class="muted">Importiere eine JSON-Datei mit Spielplan- und Spielerdaten. Es werden keine Daten an einen Server übertragen.</p>
+          <label class="button button-primary file-button">JSON-Datei auswählen<input type="file" id="jsonImport" accept=".json,application/json"></label>
+          <button class="button button-outline" id="downloadTemplate">Beispiel-Datenformat herunterladen</button>
+          <p class="small muted" id="importStatus" aria-live="polite"></p>
+        </div>
+        <div class="data-card">
+          <h2>Aktuelle Daten</h2>
+          <div class="data-stats"><div><strong id="gamesTotal">0</strong><span>Spiele</span></div><div><strong id="playersTotal">0</strong><span>Spieler</span></div><div><strong id="lastUpdated">–</strong><span>Stand</span></div></div>
+          <button class="button button-outline" id="exportData">Daten exportieren</button>
+          <button class="button button-danger" id="clearData">Lokale Daten löschen</button>
+        </div>
+        <div class="data-card">
+          <h2>Quellen & Grenzen</h2>
+          <ul class="source-list">
+            <li><a href="https://livescores.pdc.tv/" target="_blank" rel="noopener">PDC Live Scores ↗</a><span>Offizieller Live-Ticker</span></li>
+            <li><a href="https://www.pdc.tv/tournaments/paddy-power-world-darts-championship" target="_blank" rel="noopener">PDC WM ↗</a><span>Spielplan & Turnierinfos</span></li>
+            <li><a href="https://www.dartsrankings.com/" target="_blank" rel="noopener">Darts Rankings ↗</a><span>Ranglisten & Historie</span></li>
+          </ul>
+          <p class="small muted">Die App verwendet bewusst keine unerlaubten Scraper. Eine sichtbare Website ist nicht automatisch eine frei nutzbare API. Ohne offiziellen freien Feed bleiben Live-Spielstände im PDC-Ticker.</p>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Hauptnavigation">
+      <button class="nav-item active" data-view="today"><span>▦</span><small>Heute</small></button>
+      <button class="nav-item" data-view="players"><span>♙</span><small>Spieler</small></button>
+      <button class="nav-item" data-view="rankings"><span>♛</span><small>Rangliste</small></button>
+      <button class="nav-item" data-view="bracket"><span>⌘</span><small>Turnier</small></button>
+      <button class="nav-item" data-view="data"><span>⚙</span><small>Daten</small></button>
+    </nav>
+  </div>
+  <dialog id="playerDialog" class="player-dialog">
+    <button class="dialog-close" id="closeDialog" aria-label="Schließen">×</button>
+    <div id="playerDetail"></div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
